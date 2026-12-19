@@ -21,9 +21,9 @@ export default function Projects() {
       <div className="items-center flex flex-col gap-2">
         <SectionHeader title="Projects"/>
         <div className={`grid ${getGridCols()} gap-6`}>
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <ProjectCard 
-              key={project.title}
+              key={index}
               title={project.title} 
               url={project.url} 
               imageRef={project.imageRef} 
