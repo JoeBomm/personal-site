@@ -10,30 +10,28 @@ export default function Projects() {
 
   const projectCount = projects.length
 
+  // Single column on small screens, then up to three columns on wider ones.
   const getGridCols = () => {
-  if (projectCount === 1) return "grid-cols-1";
-  if (projectCount === 2) return "grid-cols-2";
-  return "grid-cols-3";
-};
-  
+    if (projectCount === 1) return "grid-cols-1 max-w-md";
+    if (projectCount === 2) return "grid-cols-1 md:grid-cols-2";
+    return "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+  };
 
   return (
-    <>
-      <div className="items-center flex flex-col gap-2">
-        <SectionHeader title="Projects"/>
-        <div className={`grid ${getGridCols()} gap-6`}>
-          {projects.map((project, index) => (
-            <ProjectCard 
-              key={index}
-              title={project.title} 
-              url={project.url} 
-              imageRef={project.imageRef} 
-              description={project.description} 
-              devLogUrl={project.devLogUrl}
-            />
-          ))}
-        </div>
+    <section id="projects" aria-labelledby="projects-heading" className="flex flex-col items-center gap-4 w-full max-w-4xl scroll-mt-24">
+      <SectionHeader title="Projects" />
+      <div className={`grid ${getGridCols()} gap-6 w-full`}>
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={index}
+            title={project.title}
+            url={project.url}
+            imageRef={project.imageRef}
+            description={project.description}
+            devLogUrl={project.devLogUrl}
+          />
+        ))}
       </div>
-    </>
+    </section>
   )
 }

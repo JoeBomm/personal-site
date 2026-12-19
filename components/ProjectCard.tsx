@@ -8,20 +8,21 @@ export interface ProjectCardProps {
 
 export default function ProjectCard(props: ProjectCardProps) {
   return (
-    <>
-      <div className="flex flex-col">
-        <a href={props.url} className="p-4 bg-tea-green size-64 rounded-xl text-pistachio hover:shadow-pistachio hover:shadow-md">
-          <div>
-            <div className="text-4xl">
-              {props.title}
-            </div>
-            <div className="pt-4">
-              {props.description}
-            </div>
-          </div>
+    <div className="flex flex-col gap-2">
+      <a
+        href={props.url}
+        className="card-link flex flex-col gap-4 p-6 min-h-56 rounded-2xl bg-surface text-ink no-underline hover:shadow-lg hover:shadow-moss/20 focus-visible:shadow-lg"
+      >
+        <span className="font-display text-3xl font-semibold text-moss leading-tight">
+          {props.title}
+        </span>
+        {props.description && <span className="leading-relaxed">{props.description}</span>}
+      </a>
+      {props.devLogUrl && (
+        <a href={props.devLogUrl} target="_blank" rel="noopener noreferrer" className="text-center">
+          Read the {props.title} devlog
         </a>
-        {props.devLogUrl ? <a href={props.devLogUrl} className="text-center hover:underline">devlog</a> : <></>}
-      </div>
-    </>
+      )}
+    </div>
   )
 }

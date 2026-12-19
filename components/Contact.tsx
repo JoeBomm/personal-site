@@ -2,13 +2,9 @@ import SectionHeader from "./SectionHeader";
 
 export default function Contact() {
   return (
-    <>
-      <div className="items-center flex flex-col gap-2">
-        <SectionHeader title="Contact"/>
-        <div className="flex gap-10">
-          <a href="mailto:hello@joebomm.com" className="text-carrot-orange hover:underline">Send me an email</a>
-        </div>
-      </div>
-    </>
+    <section id="contact" aria-labelledby="contact-heading" className="flex flex-col items-center gap-2 w-full max-w-prose">
+      <SectionHeader title="Contact" />
+      <a href="mailto:hello@joebomm.com" className="text-lg">Send me an email</a>
+    </section>
   )
 }
