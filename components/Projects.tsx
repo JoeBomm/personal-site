@@ -5,6 +5,7 @@ export default function Projects() {
 
   const projects: ProjectCardProps[] = [
     {title: "Vinyl Boys", url: "https://github.com/JoeBomm/vinylboys", imageRef: "", description: "Users make groups and select albums that fit a theme that is served by the website", devLogUrl: "https://github.com/JoeBomm/vinylboys/wiki/devlog"},
+    {title: "Where to Meet?", url: "https://wheretomeet.us", imageRef: "", description: "A tool that finds the isochronic center between given locations on a map. Useful to find a spot to meet your friends"}
   ];
 
   const projectCount = projects.length
